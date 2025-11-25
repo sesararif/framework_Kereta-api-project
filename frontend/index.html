@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pemesanan Tiket Kereta</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">
+       <i class="fas fa-bolt me-2 animated-glow-small text-warning"></i>
+      <strong>ASIA EXPRESS</strong> <!-- 🆕 Ganti nama -->
+    </a>
+
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav">
+        <!-- Jika Anda memiliki halaman lain (misalnya Dashboard), Anda bisa menambahkannya di sini -->
+        
+        <li class="nav-item">
+          <button 
+            type="button" 
+            id="btnLogout" 
+            class="btn btn-outline-light ms-2"> <!-- btn-outline-light memberikan gaya tombol yang sesuai dengan navbar gelap -->
+            <i class="fas fa-sign-out-alt me-1"></i> Logout
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="py-4 bg-gradient-primary text-white text-center">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <i class="fas fa-bolt fa-3x mb-3 animated-glow-large text-warning"></i> <!-- 🆕 Class Baru -->  <!-- 🆕 Logo besar -->
+        <h1 class="display-5 fw-bold">ASIA EXPRESS</h1>
+        <p class="lead">Travel Faster, Experience More</p>
+        <div class="mt-3">
+          <span class="badge bg-warning text-dark me-2">🚄 High Speed</span>
+          <span class="badge bg-info me-2">⭐ Premium Service</span>
+          <span class="badge bg-success">🌏 Across Asia</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Form Pencarian -->
+<section class="py-4">
+  <div class="container">
+    <form id="formCari" class="card p-4 shadow">
+      <h4 class="mb-4"><i class="fas fa-search me-2 text-primary"></i>Cari Jadwal ASIA EXPRESS</h4>
+      <div class="row g-3">
+        <div class="col-md-3">
+          <label class="form-label">Asal</label>
+          <select class="form-select" id="asal" required>
+            <option value="">Pilih Asal</option>
+            <option>JAKARTA</option>
+            <option>BANDUNG</option>
+            <option>YOGYAKARTA</option>
+            <option>SURABAYA</option>
+            <option>MALANG</option>
+            <option>SIDOARJO</option>
+            <option>MOJOKERTO</option>
+            
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Tujuan</label>
+          <select class="form-select" id="tujuan" required>
+            <option value="">Pilih Tujuan</option>
+            <option>JAKARTA</option>
+            <option>BANDUNG</option>
+            <option>YOGYAKARTA</option>
+            <option>SURABAYA</option>
+            <option>MALANG</option>
+            <option>SIDOARJO</option>
+            <option>MOJOKERTO</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Tanggal</label>
+          <input type="date" class="form-control" id="tanggal" required />
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Kelas</label>
+          <select class="form-select" id="kelas" required>
+            <option>Ekonomi</option>
+            <option>Bisnis</option>
+            <option>Premium</option>
+          </select>
+        </div>
+      </div>
+      
+     <!-- TOMBOL KEMBALI & CARI (PENTING!) -->
+        <div class="col-12 text-end mt-3">
+          <button type="button" class="btn btn-secondary me-2" id="btn-reset-cari">
+            <i class="fas fa-undo me-2"></i>Kembali
+          </button>
+          <button type="submit" class="btn btn-success">
+            <i class="fas fa-search me-2"></i>CARI JADWAL
+          </button>
+        </div>
+
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- Jadwal Kereta - List Media Premium -->
+<section class="py-4">
+  <div class="container">
+    <h5 class="text-center mb-4">Jadwal Keberangkatan ASIA EXPRESS</h5>
+    
+    <!-- Kontainer Pesan Info (Filter Summary) -->
+    <div id="infoMessageContainer" class="mb-4"></div> 
+
+    <!-- Kontainer Hasil Jadwal (List Group) -->
+    <div id="jadwalContainerList" class="list-group">
+      <!-- Hasil List Dinamis akan masuk di sini -->
+    </div>
+
+    <!-- Tombol Kembali jika Hasil Kosong -->
+    <div class="text-center mt-4" id="btnBackEmpty" style="display: none;">
+      <button class="btn btn-outline-secondary" onclick="resetHome()">
+        ⬅️ Kembali ke Home
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Modal Pemesanan -->
+<div class="modal fade" id="pesanModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form id="formPemesanan">
+        <div class="modal-header">
+          <h5 class="modal-title">Form Pemesanan</h5>
+          <button class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="keretaId" />
+          <div class="mb-2"><label>Nama</label><input class="form-control" id="nama" required></div>
+          <div class="mb-2"><label>NIK</label><input class="form-control" id="nik" maxlength="16" required></div>
+          <div class="mb-2"><label>No Telp</label><input class="form-control" id="telp" required></div>
+          <div class="mb-2"><label>Jumlah Tiket</label><input type="number" class="form-control" id="jumlah" value="1" min="1" required></div>
+          <div class="text-muted" id="hargaInfo"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-success w-100" type="submit">Simpan Pemesanan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Konfirmasi Tiket -->
+<div class="container my-4" id="pesanan-terakhir" style="display: none;">
+  <h5 class="text-success">✅ Pemesanan Berhasil</h5>
+  <div class="border p-3">
+    <p><strong>Nama:</strong> <span id="nama-output"></span></p>
+    <p><strong>NIK:</strong> <span id="nik-output"></span></p>
+    <p><strong>No Telp:</strong> <span id="telp-output"></span></p>
+    <p><strong>Jumlah Tiket:</strong> <span id="jumlah-output"></span></p>
+    <p><strong>Total Harga:</strong> Rp <span id="harga-output"></span></p>
+    <p><strong>ID Pemesanan:</strong> <span id="id-output"></span></p>
+    <button class="btn btn-secondary mt-3" id="btn-kembali">⬅️ Kembali ke Home</button>
+  </div>
+</div>
+
+<!-- Daftar Semua Pemesanan -->
+<div class="container my-5">
+  <h5>📋 Daftar Semua Pemesanan</h5>
+  <p>Total Pemesanan: <strong><span id="totalPemesanan"></span></strong> Orang</p>
+  <div class="table-responsive">
+    <table class="table table-bordered table-striped">
+      <thead class="table-light">
+        <tr>
+          <th>#</th><th>Nama</th><th>NIK</th><th>No Telp</th><th>Jumlah</th><th>Total</th><th>Waktu</th><th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody id="tabelPemesanan"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 📝 Modal EDIT LENGKAP Pemesanan -->
+<div class="modal fade" id="modalEdit" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form id="formEdit">
+        <div class="modal-header">
+          <h5 class="modal-title">Edit Detail Pemesanan</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="edit-id" />
+          <input type="hidden" id="edit-kereta-id" /> <!-- Untuk menyimpan ID Kereta -->
+          <input type="hidden" id="edit-harga-satuan" /> <!-- Untuk menyimpan Harga Satuan -->
+
+          <div class="mb-2">
+            <label class="form-label">Nama Lengkap</label>
+            <input type="text" class="form-control" id="edit-nama" required />
+          </div>
+          <div class="mb-2">
+            <label class="form-label">NIK</label>
+            <input type="text" class="form-control" id="edit-nik" maxlength="16" required />
+          </div>
+          <div class="mb-2">
+            <label class="form-label">No Telp</label>
+            <input type="text" class="form-control" id="edit-telp" required />
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Jumlah Tiket</label>
+            <input type="number" class="form-control" id="edit-jumlah" min="1" required />
+          </div>
+          
+          <div class="alert alert-info mt-3">
+            Total Harga Baru: <strong>Rp <span id="edit-total-harga-display">0</span></strong>
+          </div>
+          
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary w-100">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Hapus Nama -->
+<div class="modal fade" id="modalHapusNama" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">Hapus Pemesanan</h5></div>
+      <div class="modal-body">
+        Yakin ingin menghapus <strong id="hapus-nama-label"></strong>?
+        <input type="hidden" id="hapus-id-nama" />
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-danger w-100" onclick="konfirmasiHapus()">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+
+
+</body>
+</html>

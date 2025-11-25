@@ -1,0 +1,335 @@
+body{
+    background-color: #f8f9fa;
+}
+
+.card{
+    border-radius: 15px;
+    transition: transform 0.3s;
+}
+
+.card:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+}
+
+.navbar{
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+#hargaInfo{
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 768px){
+    .container{
+        padding: 10px;
+    }
+}
+
+/* Style untuk card jadwal */
+.card {
+    border-radius: 15px !important;
+    transition: transform 0.3s ease;
+    overflow:hidden;
+}
+
+.card:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+}
+
+/* Badge Kelas */
+.badge-ekonomi{
+    background-color: #28a745 !important;
+}
+.badge-bisnis{
+    background-color: #ffc107 !important;
+}
+.badge-premium{
+    background-color: #dc3545 !important;
+}
+
+/* Style untuk tabel */
+#tableContainer table{
+    border-radius: 15px;
+    overflow: hidden;
+}
+#tableContainer th{
+    font-weight: 600;
+}
+
+/* Tombol aktif */
+.btn-active{
+    border-bottom: 3px solid #0d6efd !important;
+}
+
+/* Style form */
+.form-select , .form-control{
+    border-radius: 10px !important;
+}
+
+/* Style untuk card jadwal */
+.card {
+    border-radius: 15px !important; 
+    transition: transform 0.3s ease;
+    overflow:hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.card:hover{
+    transform: translateY(-5px);
+}
+
+/* Badge Kelas */
+.badge-ekonomi{
+    background-color: #28a745 !important;
+}
+.badge-bisnis{
+    background-color: #ffc107 !important;
+}
+.badge-premium{
+    background-color: #dc3545 !important;
+}
+
+/* Style untuk tabel */
+#tableContainer table{
+    border-radius: 15px;
+    overflow: hidden;
+}
+#tableContainer th{
+    font-weight: 600;
+}
+
+/* Tombol aktif */
+.btn-active{
+    border-bottom: 3px solid #0d6efd !important;
+}
+
+#pesanan-terakhir {
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+body {
+  background-color: #f5f5f5;
+}
+.card, .border {
+  border-radius: 10px;
+}
+input, select, button {
+  border-radius: 0.5rem !important;
+}
+#pesanan-terakhir {
+  animation: fadeIn 0.3s ease-in;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.table-striped > tbody > tr:nth-child(odd) {
+  background-color: #f9f9f9;
+}
+
+body {
+  background-color: #f4f6f8;
+}
+.card, .border {
+  border-radius: 10px;
+}
+input, select, button {
+  border-radius: 0.5rem !important;
+}
+#pesanan-terakhir, #btnBackEmpty {
+  animation: fadeIn 0.3s ease-in;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+
+.alert {
+  border-radius: 10px;
+  border: none;
+}
+
+.card {
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+.btn {
+  border-radius: 6px;
+}
+
+/* 🆕 STYLING KHUSUS ASIA EXPRESS */
+.bg-gradient-primary {
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.navbar-brand i {
+  color: #ffd700; /* Emas */
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* 🆕 Card styling untuk ASIA EXPRESS */
+.card {
+  border: none;
+  border-radius: 15px;
+  transition: all 0.3s ease;
+  background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* 🆕 Button styling */
+.btn-success {
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+  border: none;
+  border-radius: 8px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+  border: none;
+}
+
+/* 🆕 Badge styling */
+.badge {
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+/* 🆕 Styling untuk Ikon Petir ASIA EXPRESS */
+.navbar-brand i.static-bolt {
+  color: #ffc107; /* Warna emas/kuning cerah */
+  animation: none; /* Pastikan tidak ada animasi yang mengganggu */
+}
+
+/* Pastikan gradient background tetap elegan */
+.bg-gradient-primary {
+  /* Dark Charcoal/Navy untuk kesan premium */
+  background: linear-gradient(135deg, #1c2635 0%, #29384d 100%);
+}
+
+/* 🆕 ANIMASI GLOWING PETIR */
+
+/* Definisikan Animasi Denyutan Cahaya */
+@keyframes glowing-pulse {
+    0% { filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.4)); opacity: 1; }
+    50% { filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.8)); opacity: 0.95; }
+    100% { filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.4)); opacity: 1; }
+}
+
+/* 1. Styling Petir Kecil (Navbar) */
+.animated-glow-small {
+    color: #ffc107; /* Kuning terang */
+    animation: glowing-pulse 2s infinite ease-in-out;
+}
+
+/* 2. Styling Petir Besar (Hero Section) */
+.animated-glow-large {
+    color: white; /* White */
+    font-size: 3em; /* Ukuran default dari fa-3x */
+    /* Menggunakan text-shadow untuk efek yang lebih kuat */
+    text-shadow: 0 0 15px white, 0 0 25px white;
+    animation: glowing-pulse 3s infinite ease-in-out;
+}
+
+/* Pastikan warna latar belakang kontras */
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #1c2635 0%, #29384d 100%);
+}
+
+/* 🆕 STYLING JADWAL PREMIUM */
+
+/* Kontainer List Group Modifikasi */
+.list-jadwal-premium {
+    border: 1px solid #e0e0e0;
+    border-left: 5px solid #2a5298; /* Garis Biru Khas ASIA EXPRESS */
+    border-radius: 10px;
+    background-color: #ffffff;
+    transition: all 0.2s ease-in-out;
+    padding: 15px;
+}
+
+.list-jadwal-premium:hover {
+    background-color: #f7f9fc;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* Kolom Waktu yang Menonjol */
+.time-column {
+    min-width: 100px;
+    padding-right: 15px;
+    border-right: 1px dashed #cccccc; /* Pemisah visual yang halus */
+    line-height: 1.1;
+}
+
+.time-column .fas {
+    font-size: 1.2rem;
+    color: #007bff;
+}
+
+/* Kolom Harga */
+.price-action-column {
+    min-width: 150px;
+}
+
+/* Responsif untuk HP */
+@media (max-width: 576px) {
+    .list-jadwal-premium {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .time-column {
+        border-right: none;
+        border-bottom: 1px dashed #cccccc;
+        padding-bottom: 10px;
+        margin-bottom: 10px;
+        text-align: left;
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+    }
+    .time-column span {
+        font-size: 1.2rem !important;
+    }
+    .price-action-column {
+        width: 100%;
+        text-align: left;
+    }
+    .price-action-column span {
+        display: inline-block !important;
+        margin-bottom: 5px;
+    }
+}
